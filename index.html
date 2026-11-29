@@ -6,42 +6,42 @@
   <title>Khata & Stock Sync</title>
   <style>
     * { box-sizing: border-box; font-family: Calibri, 'Segoe UI', sans-serif; }
-    body { margin: 0; background: #eef2f6; padding: 14px; display: flex; justify-content: center; color: #0f172a; }
-    .app { width: 100%; max-width: 720px; background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(15,23,42,0.08); overflow: hidden; }
-    .top { background: #1e3a8a; color: #fff; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .title { font-size: 19px; font-weight: bold; }
-    .sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-    .badge { font-size: 12px; padding: 5px 11px; border-radius: 999px; font-weight: bold; white-space: nowrap; }
+    body { margin: 0; background: #eef2f6; padding: 10px; display: flex; justify-content: center; color: #0f172a; font-size: 13px; }
+    .app { width: 100%; max-width: 680px; background: #fff; border-radius: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.08); overflow: hidden; }
+    .top { background: #1e3a8a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .title { font-size: 16px; font-weight: bold; }
+    .sub { font-size: 11px; color: #cbd5e1; }
+    .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: bold; }
     .online { background: #dcfce7; color: #166534; }
     .offline { background: #fee2e2; color: #991b1b; }
-    .sync-bar { background: #f8fafc; padding: 10px 18px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 10px; flex-wrap: wrap; }
-    .tabs { display: flex; overflow-x: auto; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
-    .tab { flex: 1 0 auto; padding: 12px 14px; text-align: center; cursor: pointer; font-weight: bold; background: transparent; border: none; border-bottom: 3px solid transparent; color: #475569; font-size: 13px; white-space: nowrap; }
+    .sync-bar { background: #f8fafc; padding: 6px 14px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
+    .tabs { display: flex; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+    .tab { flex: 1; padding: 8px 6px; text-align: center; cursor: pointer; font-weight: bold; background: transparent; border: none; border-bottom: 2px solid transparent; color: #475569; font-size: 12px; }
     .tab.active { border-bottom-color: #1e3a8a; color: #1e3a8a; background: #fff; }
-    .section { padding: 16px 18px; display: none; }
+    .section { padding: 10px 14px; display: none; }
     .section.active { display: block; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
-    .stat-label { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: bold; }
-    .stat-val { font-size: 16px; font-weight: bold; margin-top: 4px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .full { grid-column: 1 / -1; }
-    .field-wrap { display: flex; flex-direction: column; gap: 4px; }
-    .field-label { font-size: 12px; font-weight: bold; color: #334155; }
-    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; width: 100%; background: #fff; }
-    .btn { background: #1e3a8a; color: #fff; border: none; font-weight: bold; cursor: pointer; }
-    .btn:hover { background: #172554; }
-    .btn-sm { width: auto; padding: 6px 10px; font-size: 12px; background: #0f766e; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .btn-del { width: auto; padding: 5px 9px; font-size: 12px; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .btn-restore { width: auto; padding: 5px 9px; font-size: 12px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 13px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; }
-    .meta { font-size: 12px; color: #64748b; margin-top: 3px; }
-    .dt-tag { display: inline-block; background: #eff6ff; color: #1e40af; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: bold; margin-top: 4px; }
-    .plus { color: #15803d; font-weight: bold; text-align: right; white-space: nowrap; }
-    .minus { color: #b91c1c; font-weight: bold; text-align: right; white-space: nowrap; }
-    .actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .empty { font-size: 13px; color: #64748b; padding: 12px 2px; }
-    .total-box { background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 8px; padding: 10px 12px; font-weight: bold; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px; }
+    .stat-l { font-size: 10px; color: #64748b; font-weight: bold; }
+    .stat-v { font-size: 13px; font-weight: bold; margin-top: 1px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
+    .span2 { grid-column: 1 / -1; }
+    .lbl { font-size: 11px; font-weight: bold; color: #475569; margin-bottom: 2px; display: block; }
+    input, select, button { padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; width: 100%; background: #fff; }
+    .btn { background: #1e3a8a; color: #fff; border: none; font-weight: bold; cursor: pointer; padding: 7px 10px; }
+    .btn-sm { width: auto; padding: 4px 8px; font-size: 11px; background: #0f766e; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .btn-del { width: auto; padding: 3px 7px; font-size: 11px; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .btn-res { width: auto; padding: 3px 7px; font-size: 11px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .list-box { max-height: 210px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; background: #fafafa; }
+    .card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 9px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; }
+    .card:last-child { margin-bottom: 0; }
+    .meta { font-size: 11px; color: #64748b; }
+    .dt { font-size: 10px; color: #1e40af; font-weight: bold; }
+    .plus { color: #15803d; font-weight: bold; white-space: nowrap; font-size: 12px; }
+    .minus { color: #b91c1c; font-weight: bold; white-space: nowrap; font-size: 12px; }
+    .act { display: flex; gap: 4px; align-items: center; }
+    .empty { font-size: 12px; color: #64748b; text-align: center; padding: 10px; }
+    .tot { background: #f1f5f9; border-radius: 6px; padding: 6px 9px; font-weight: bold; font-size: 12px; display: flex; justify-content: space-between; }
   </style>
 </head>
 <body>
@@ -55,155 +55,78 @@
   </div>
 
   <div class="sync-bar">
-    <span id="syncStatus">Pending Sync: 0</span>
-    <button class="btn-sm" onclick="runSync()">Sync Now</button>
+    <span id="syncStatus">Pending: 0</span>
+    <button class="btn-sm" onclick="runSync()">Sync</button>
   </div>
 
   <div class="tabs">
-    <button class="tab active" onclick="openTab('pos', this)">Home / POS</button>
+    <button class="tab active" onclick="openTab('pos', this)">POS</button>
     <button class="tab" onclick="openTab('khata', this)">Khata</button>
     <button class="tab" onclick="openTab('stock', this)">Stock</button>
     <button class="tab" onclick="openTab('cash', this)">Cash</button>
-    <button class="tab" onclick="openTab('recycle', this)">Recycle Bin</button>
+    <button class="tab" onclick="openTab('recycle', this)">Bin</button>
   </div>
 
-  <!-- HOME / POS TAB -->
+  <!-- POS -->
   <div id="pos" class="section active">
     <div class="stats" id="posStats"></div>
     <div class="grid">
-      <div class="field-wrap">
-        <span class="field-label">Select Stock Item (Optional)</span>
-        <select id="posStockSelect" onchange="onSelectPosItem()">
-          <option value="">-- Custom / Manual Item --</option>
-        </select>
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Item / Sale Title</span>
-        <input id="posItem" placeholder="Maslan Sugar / Bill Sale" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Quantity</span>
-        <input id="posQty" type="number" step="any" value="1" oninput="calcPosTotal()" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Rate (Rs.)</span>
-        <input id="posRate" type="number" step="any" placeholder="0" oninput="calcPosTotal()" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Customer / Party Name</span>
-        <input id="posParty" placeholder="Walk-in Customer ya Party Name" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Payment Mode</span>
-        <select id="posMode">
-          <option value="cash">Cash Sale (Cash In)</option>
-          <option value="khata">Udhar / Khata (-)</option>
-        </select>
-      </div>
-      <div class="field-wrap full">
-        <span class="field-label">Date &amp; Time</span>
-        <input id="posDt" type="datetime-local" />
-      </div>
-      <div class="total-box full">
-        <span>Bill Total:</span>
-        <span id="posTotal">Rs. 0</span>
-      </div>
-      <button class="btn full" onclick="addPosSale()">Save POS Bill</button>
+      <div><span class="lbl">Stock Item</span><select id="posStockSelect" onchange="onSelectPosItem()"><option value="">Manual</option></select></div>
+      <div><span class="lbl">Item</span><input id="posItem" placeholder="Item name" /></div>
+      <div><span class="lbl">Qty</span><input id="posQty" type="number" step="any" value="1" oninput="calcPosTotal()" /></div>
+      <div><span class="lbl">Rate</span><input id="posRate" type="number" step="any" placeholder="0" oninput="calcPosTotal()" /></div>
+      <div><span class="lbl">Party</span><input id="posParty" placeholder="Customer" /></div>
+      <div><span class="lbl">Mode</span><select id="posMode"><option value="cash">Cash</option><option value="khata">Khata</option></select></div>
+      <div class="span2"><span class="lbl">Date &amp; Time</span><input id="posDt" type="datetime-local" /></div>
+      <div class="tot span2"><span>Total</span><span id="posTotal">Rs. 0</span></div>
+      <button class="btn span2" onclick="addPosSale()">Save Bill</button>
     </div>
-    <div id="posList"></div>
+    <div class="list-box" id="posList"></div>
   </div>
 
-  <!-- KHATA TAB -->
+  <!-- KHATA -->
   <div id="khata" class="section">
     <div class="stats" id="khataStats"></div>
     <div class="grid">
-      <div class="field-wrap">
-        <span class="field-label">Party / Customer Name</span>
-        <input id="partyName" placeholder="Party ka naam likhein" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Entry Type</span>
-        <select id="khataType">
-          <option value="in">Jama / Wusool (+)</option>
-          <option value="out">Udhar / Na-Wusool (-)</option>
-        </select>
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Raqam (Rs.)</span>
-        <input id="khataAmt" type="number" step="any" placeholder="0" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Date &amp; Time</span>
-        <input id="khataDt" type="datetime-local" />
-      </div>
-      <div class="field-wrap full">
-        <span class="field-label">Note / Details (Optional)</span>
-        <input id="khataNote" placeholder="Short note (optional)" />
-      </div>
-      <button class="btn full" onclick="addKhata()">Save Khata Entry</button>
+      <div><span class="lbl">Party</span><input id="partyName" placeholder="Party name" /></div>
+      <div><span class="lbl">Type</span><select id="khataType"><option value="in">Jama (+)</option><option value="out">Udhar (-)</option></select></div>
+      <div><span class="lbl">Amount</span><input id="khataAmt" type="number" step="any" placeholder="0" /></div>
+      <div><span class="lbl">Date &amp; Time</span><input id="khataDt" type="datetime-local" /></div>
+      <div class="span2"><span class="lbl">Note</span><input id="khataNote" placeholder="Optional note" /></div>
+      <button class="btn span2" onclick="addKhata()">Save Khata</button>
     </div>
-    <div id="khataList"></div>
+    <div class="list-box" id="khataList"></div>
   </div>
 
-  <!-- STOCK TAB -->
+  <!-- STOCK -->
   <div id="stock" class="section">
     <div class="stats" id="stockStats"></div>
     <div class="grid">
-      <div class="field-wrap">
-        <span class="field-label">Item Name</span>
-        <input id="itemName" placeholder="Item ka naam likhein" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Quantity (+/-)</span>
-        <input id="itemQty" type="number" step="any" placeholder="Maslan 10 ya -5" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Rate (Rs.)</span>
-        <input id="itemRate" type="number" step="any" placeholder="0" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Date &amp; Time</span>
-        <input id="stockDt" type="datetime-local" />
-      </div>
-      <button class="btn full" onclick="addStock()">Save Stock Entry</button>
+      <div><span class="lbl">Item</span><input id="itemName" placeholder="Item name" /></div>
+      <div><span class="lbl">Qty (+/-)</span><input id="itemQty" type="number" step="any" placeholder="10 / -5" /></div>
+      <div><span class="lbl">Rate</span><input id="itemRate" type="number" step="any" placeholder="0" /></div>
+      <div><span class="lbl">Date &amp; Time</span><input id="stockDt" type="datetime-local" /></div>
+      <button class="btn span2" onclick="addStock()">Save Stock</button>
     </div>
-    <div id="stockList"></div>
+    <div class="list-box" id="stockList"></div>
   </div>
 
-  <!-- CASH TAB -->
+  <!-- CASH -->
   <div id="cash" class="section">
     <div class="stats" id="cashStats"></div>
     <div class="grid">
-      <div class="field-wrap">
-        <span class="field-label">Cash Type</span>
-        <select id="cashType">
-          <option value="in">Cash In (+)</option>
-          <option value="out">Cash Out (-)</option>
-        </select>
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Raqam (Rs.)</span>
-        <input id="cashAmt" type="number" step="any" placeholder="0" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Description / Reason</span>
-        <input id="cashDesc" placeholder="Maslan Kiraya / Chai / Daily Cash" />
-      </div>
-      <div class="field-wrap">
-        <span class="field-label">Date &amp; Time</span>
-        <input id="cashDt" type="datetime-local" />
-      </div>
-      <button class="btn full" onclick="addCash()">Save Cash Entry</button>
+      <div><span class="lbl">Type</span><select id="cashType"><option value="in">Cash In (+)</option><option value="out">Cash Out (-)</option></select></div>
+      <div><span class="lbl">Amount</span><input id="cashAmt" type="number" step="any" placeholder="0" /></div>
+      <div><span class="lbl">Reason</span><input id="cashDesc" placeholder="Reason" /></div>
+      <div><span class="lbl">Date &amp; Time</span><input id="cashDt" type="datetime-local" /></div>
+      <button class="btn span2" onclick="addCash()">Save Cash</button>
     </div>
-    <div id="cashList"></div>
+    <div class="list-box" id="cashList"></div>
   </div>
 
-  <!-- RECYCLE BIN TAB -->
+  <!-- RECYCLE BIN -->
   <div id="recycle" class="section">
-    <div class="sub" style="color:#475569; margin-bottom:12px;">
-      Delete ki gayi entries yahan mehfooz rehti hain. Aap inhein wapas Restore ya hamesha ke liye Delete kar sakte hain.
-    </div>
-    <div id="recycleList"></div>
+    <div class="list-box" id="recycleList" style="max-height:360px;"></div>
   </div>
 </div>
 
@@ -232,7 +155,7 @@
     deviceId = 'DEV-' + Math.random().toString(36).substring(2, 7).toUpperCase();
     localStorage.setItem(DEV_KEY, deviceId);
   }
-  document.getElementById('deviceInfo').innerText = 'Device: ' + deviceId;
+  document.getElementById('deviceInfo').innerText = deviceId;
 
   function nowLocalInput() {
     const d = new Date();
@@ -248,12 +171,12 @@
     });
   }
 
-  function formatDateTimeLabel(isoStr) {
+  function shortDt(isoStr) {
     const d = isoStr ? new Date(isoStr) : new Date();
     if (isNaN(d.getTime())) return '';
-    const datePart = d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const timePart = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-    return `${datePart} • ${timePart}`;
+    const dm = d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' });
+    const hm = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    return `${dm} • ${hm}`;
   }
 
   function loadInitialState() {
@@ -313,7 +236,7 @@
   function populatePosStockSelect() {
     const select = document.getElementById('posStockSelect');
     const items = [...new Set(state.stock.filter(x => !x.deleted).map(x => x.item))];
-    select.innerHTML = '<option value="">-- Custom / Manual Item --</option>' +
+    select.innerHTML = '<option value="">Manual</option>' +
       items.map(name => `<option value="${name}">${name}</option>`).join('');
   }
 
@@ -321,65 +244,23 @@
     const item = document.getElementById('posItem').value.trim();
     const qty = parseFloat(document.getElementById('posQty').value);
     const rate = parseFloat(document.getElementById('posRate').value);
-    const party = document.getElementById('posParty').value.trim() || 'Walk-in Customer';
+    const party = document.getElementById('posParty').value.trim() || 'Customer';
     const mode = document.getElementById('posMode').value;
     const dtInput = document.getElementById('posDt').value;
     const entryDate = dtInput ? new Date(dtInput).toISOString() : new Date().toISOString();
 
-    if (!item || isNaN(qty) || qty <= 0 || isNaN(rate) || rate < 0) {
-      return alert('Item, quantity aur rate sahi likhein');
-    }
+    if (!item || isNaN(qty) || qty <= 0 || isNaN(rate) || rate < 0) return alert('Item, Qty, Rate sahi likhein');
 
     const total = qty * rate;
     const nowIso = new Date().toISOString();
 
-    state.pos.unshift({
-      id: 'P-' + Date.now(),
-      item, qty, rate, total, party, mode,
-      entryDate,
-      deviceId,
-      updatedAt: nowIso,
-      deleted: false,
-      synced: false
-    });
-
-    state.stock.unshift({
-      id: 'S-' + Date.now() + '-P',
-      item,
-      qty: -qty,
-      rate,
-      entryDate,
-      deviceId,
-      updatedAt: nowIso,
-      deleted: false,
-      synced: false
-    });
+    state.pos.unshift({ id: 'P-' + Date.now(), item, qty, rate, total, party, mode, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
+    state.stock.unshift({ id: 'S-' + Date.now() + '-P', item, qty: -qty, rate, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
 
     if (mode === 'cash' && total > 0) {
-      state.cash.unshift({
-        id: 'C-' + Date.now() + '-P',
-        type: 'in',
-        amount: total,
-        desc: `POS Sale: ${item} (${qty})`,
-        entryDate,
-        deviceId,
-        updatedAt: nowIso,
-        deleted: false,
-        synced: false
-      });
+      state.cash.unshift({ id: 'C-' + Date.now() + '-P', type: 'in', amount: total, desc: `POS: ${item} (${qty})`, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
     } else if (mode === 'khata' && total > 0) {
-      state.khata.unshift({
-        id: 'K-' + Date.now() + '-P',
-        party,
-        type: 'out',
-        amount: total,
-        note: `POS Bill: ${item} (${qty})`,
-        entryDate,
-        deviceId,
-        updatedAt: nowIso,
-        deleted: false,
-        synced: false
-      });
+      state.khata.unshift({ id: 'K-' + Date.now() + '-P', party, type: 'out', amount: total, note: `POS: ${item} (${qty})`, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
     }
 
     document.getElementById('posItem').value = '';
@@ -401,18 +282,9 @@
     const dtInput = document.getElementById('khataDt').value;
     const entryDate = dtInput ? new Date(dtInput).toISOString() : new Date().toISOString();
 
-    if (!party || isNaN(amount) || amount <= 0) return alert('Party naam aur raqam sahi likhein');
+    if (!party || isNaN(amount) || amount <= 0) return alert('Party aur Amount sahi likhein');
 
-    state.khata.unshift({
-      id: 'K-' + Date.now(),
-      party, type, amount, note,
-      entryDate,
-      deviceId,
-      updatedAt: new Date().toISOString(),
-      deleted: false,
-      synced: false
-    });
-
+    state.khata.unshift({ id: 'K-' + Date.now(), party, type, amount, note, entryDate, deviceId, updatedAt: new Date().toISOString(), deleted: false, synced: false });
     document.getElementById('partyName').value = '';
     document.getElementById('khataAmt').value = '';
     document.getElementById('khataNote').value = '';
@@ -428,18 +300,9 @@
     const dtInput = document.getElementById('stockDt').value;
     const entryDate = dtInput ? new Date(dtInput).toISOString() : new Date().toISOString();
 
-    if (!item || isNaN(qty) || qty === 0) return alert('Item naam aur quantity sahi likhein');
+    if (!item || isNaN(qty) || qty === 0) return alert('Item aur Qty sahi likhein');
 
-    state.stock.unshift({
-      id: 'S-' + Date.now(),
-      item, qty, rate,
-      entryDate,
-      deviceId,
-      updatedAt: new Date().toISOString(),
-      deleted: false,
-      synced: false
-    });
-
+    state.stock.unshift({ id: 'S-' + Date.now(), item, qty, rate, entryDate, deviceId, updatedAt: new Date().toISOString(), deleted: false, synced: false });
     document.getElementById('itemName').value = '';
     document.getElementById('itemQty').value = '';
     document.getElementById('itemRate').value = '';
@@ -455,18 +318,9 @@
     const dtInput = document.getElementById('cashDt').value;
     const entryDate = dtInput ? new Date(dtInput).toISOString() : new Date().toISOString();
 
-    if (isNaN(amount) || amount <= 0) return alert('Raqam sahi likhein');
+    if (isNaN(amount) || amount <= 0) return alert('Amount sahi likhein');
 
-    state.cash.unshift({
-      id: 'C-' + Date.now(),
-      type, amount, desc,
-      entryDate,
-      deviceId,
-      updatedAt: new Date().toISOString(),
-      deleted: false,
-      synced: false
-    });
-
+    state.cash.unshift({ id: 'C-' + Date.now(), type, amount, desc, entryDate, deviceId, updatedAt: new Date().toISOString(), deleted: false, synced: false });
     document.getElementById('cashAmt').value = '';
     document.getElementById('cashDesc').value = '';
     resetDateInputs();
@@ -475,12 +329,9 @@
   };
 
   window.moveToRecycle = function(bucket, id) {
-    const list = state[bucket];
-    if (!list) return;
-    const row = list.find(x => x.id === id);
+    const row = (state[bucket] || []).find(x => x.id === id);
     if (!row) return;
     row.deleted = true;
-    row.deletedAt = new Date().toISOString();
     row.updatedAt = new Date().toISOString();
     row.synced = false;
     saveState();
@@ -488,9 +339,7 @@
   };
 
   window.restoreFromRecycle = function(bucket, id) {
-    const list = state[bucket];
-    if (!list) return;
-    const row = list.find(x => x.id === id);
+    const row = (state[bucket] || []).find(x => x.id === id);
     if (!row) return;
     row.deleted = false;
     row.updatedAt = new Date().toISOString();
@@ -500,39 +349,29 @@
   };
 
   window.deleteForever = function(bucket, id) {
-    if (!confirm('Kya aap is entry ko hamesha ke liye delete karna chahte hain?')) return;
+    if (!confirm('Hamesha ke liye delete karein?')) return;
     state[bucket] = (state[bucket] || []).filter(x => x.id !== id);
     saveState();
   };
 
   function countPending() {
-    return ['pos', 'khata', 'stock', 'cash'].reduce((sum, key) => {
-      return sum + (state[key] || []).filter(x => !x.synced).length;
-    }, 0);
+    return ['pos', 'khata', 'stock', 'cash'].reduce((s, k) => s + (state[k] || []).filter(x => !x.synced).length, 0);
   }
 
   function mergeRecords(localList, cloudList) {
     const map = new Map();
-    for (const item of cloudList) {
-      map.set(item.id, { ...item, deleted: Boolean(item.deleted), synced: true });
-    }
+    for (const item of cloudList) map.set(item.id, { ...item, deleted: Boolean(item.deleted), synced: true });
     for (const item of localList) {
-      const existing = map.get(item.id);
-      if (!existing) {
-        map.set(item.id, { ...item, deleted: Boolean(item.deleted) });
-      } else {
-        const localTime = new Date(item.updatedAt || item.entryDate || 0).getTime();
-        const cloudTime = new Date(existing.updatedAt || existing.entryDate || 0).getTime();
-        if (!item.synced && localTime >= cloudTime) {
-          map.set(item.id, { ...item, deleted: Boolean(item.deleted) });
-        } else if (cloudTime > localTime) {
-          map.set(item.id, { ...existing, deleted: Boolean(existing.deleted), synced: true });
-        }
+      const ex = map.get(item.id);
+      if (!ex) map.set(item.id, { ...item, deleted: Boolean(item.deleted) });
+      else {
+        const lt = new Date(item.updatedAt || item.entryDate || 0).getTime();
+        const ct = new Date(ex.updatedAt || ex.entryDate || 0).getTime();
+        if (!item.synced && lt >= ct) map.set(item.id, { ...item, deleted: Boolean(item.deleted) });
+        else if (ct > lt) map.set(item.id, { ...ex, deleted: Boolean(ex.deleted), synced: true });
       }
     }
-    return Array.from(map.values()).sort((a, b) =>
-      new Date(b.entryDate || b.updatedAt || 0).getTime() - new Date(a.entryDate || a.updatedAt || 0).getTime()
-    );
+    return Array.from(map.values()).sort((a, b) => new Date(b.entryDate || b.updatedAt || 0).getTime() - new Date(a.entryDate || a.updatedAt || 0).getTime());
   }
 
   async function syncBucket(stateKey, colName) {
@@ -541,39 +380,30 @@
       item.synced = true;
     }
     const snap = await getDocs(collection(db, colName));
-    const cloudRows = snap.docs.map(d => d.data());
-    state[stateKey] = mergeRecords(state[stateKey] || [], cloudRows);
+    state[stateKey] = mergeRecords(state[stateKey] || [], snap.docs.map(d => d.data()));
   }
 
   window.runSync = async function() {
-    if (!navigator.onLine) {
-      alert('Abhi offline hain. Net aate hi sync hoga.');
-      return;
-    }
+    if (!navigator.onLine) return alert('Offline hain. Net aate hi sync hoga.');
     if (isSyncing) return;
     isSyncing = true;
     document.getElementById('syncStatus').innerText = 'Syncing...';
-
     try {
       await syncBucket('khata', 'khata_entries');
       await syncBucket('stock', 'stock_entries');
       await syncBucket('cash', 'cash_entries');
       await syncBucket('pos', 'pos_entries');
-
-      state.lastSync = new Date().toLocaleTimeString();
+      state.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       saveState();
     } catch (err) {
-      console.error('Sync error:', err);
       render();
-      alert('Sync mein masla aya: ' + err.message);
+      alert('Sync error: ' + err.message);
     } finally {
       isSyncing = false;
     }
   };
 
-  function autoSyncIfOnline() {
-    if (navigator.onLine) window.runSync();
-  }
+  function autoSyncIfOnline() { if (navigator.onLine) window.runSync(); }
 
   function updateNetStatus() {
     const badge = document.getElementById('netBadge');
@@ -588,142 +418,40 @@
   }
 
   function render() {
-    const pending = countPending();
-    document.getElementById('syncStatus').innerText =
-      `Pending Sync: ${pending}` + (state.lastSync ? ` | Last: ${state.lastSync}` : '');
-
+    const p = countPending();
+    document.getElementById('syncStatus').innerText = `Pending: ${p}` + (state.lastSync ? ` • ${state.lastSync}` : '');
     populatePosStockSelect();
 
-    const activePos = state.pos.filter(x => !x.deleted);
-    const activeKhata = state.khata.filter(x => !x.deleted);
-    const activeStock = state.stock.filter(x => !x.deleted);
-    const activeCash = state.cash.filter(x => !x.deleted);
+    const aPos = state.pos.filter(x => !x.deleted);
+    const aKhata = state.khata.filter(x => !x.deleted);
+    const aStock = state.stock.filter(x => !x.deleted);
+    const aCash = state.cash.filter(x => !x.deleted);
 
-    // POS Render
-    const totalSales = activePos.reduce((s, x) => s + (parseFloat(x.total) || 0), 0);
+    const posSale = aPos.reduce((s, x) => s + (parseFloat(x.total) || 0), 0);
     document.getElementById('posStats').innerHTML = `
-      <div class="stat"><div class="stat-label">Total Bills</div><div class="stat-val">${activePos.length}</div></div>
-      <div class="stat"><div class="stat-label">Total POS Sale</div><div class="stat-val plus" style="text-align:left;">Rs. ${totalSales.toLocaleString()}</div></div>
+      <div class="stat"><div class="stat-l">Bills</div><div class="stat-v">${aPos.length}</div></div>
+      <div class="stat"><div class="stat-l">Sale</div><div class="stat-v plus">Rs. ${posSale.toLocaleString()}</div></div>
+      <div class="stat"><div class="stat-l">Stock</div><div class="stat-v">${aStock.reduce((s, x) => s + (parseFloat(x.qty) || 0), 0)}</div></div>
     `;
-    document.getElementById('posList').innerHTML = activePos.map(x => `
+    document.getElementById('posList').innerHTML = aPos.map(x => `
       <div class="card">
         <div>
-          <strong>${x.item}</strong> <span class="meta">(${x.party} • ${x.mode === 'cash' ? 'Cash' : 'Khata'})</span>
-          <div class="meta">Qty: ${x.qty} × Rs. ${x.rate} • ${x.synced ? 'Synced' : 'Pending'} • ${x.deviceId}</div>
-          <div class="dt-tag">${formatDateTimeLabel(x.entryDate || x.updatedAt)}</div>
+          <strong>${x.item}</strong> <span class="meta">(${x.party} • ${x.mode})</span>
+          <div class="meta">${x.qty}×${x.rate} • ${x.synced ? 'OK' : 'Pend'} • <span class="dt">${shortDt(x.entryDate)}</span></div>
         </div>
-        <div class="actions">
-          <div class="plus">Rs. ${(x.total || 0).toLocaleString()}</div>
-          <button class="btn-del" onclick="moveToRecycle('pos', '${x.id}')">Delete</button>
+        <div class="act">
+          <span class="plus">Rs. ${(x.total || 0).toLocaleString()}</span>
+          <button class="btn-del" onclick="moveToRecycle('pos','${x.id}')">Del</button>
         </div>
       </div>
-    `).join('') || '<div class="empty">Koi POS entry nahi hai.</div>';
+    `).join('') || '<div class="empty">Koi entry nahi</div>';
 
-    // Khata Render
-    const jamaTotal = activeKhata.filter(x => x.type === 'in').reduce((s, x) => s + x.amount, 0);
-    const udharTotal = activeKhata.filter(x => x.type === 'out').reduce((s, x) => s + x.amount, 0);
-    const netKhata = jamaTotal - udharTotal;
+    const jama = aKhata.filter(x => x.type === 'in').reduce((s, x) => s + x.amount, 0);
+    const udhar = aKhata.filter(x => x.type === 'out').reduce((s, x) => s + x.amount, 0);
+    const netK = jama - udhar;
     document.getElementById('khataStats').innerHTML = `
-      <div class="stat"><div class="stat-label">Jama (+)</div><div class="stat-val plus" style="text-align:left;">Rs. ${jamaTotal.toLocaleString()}</div></div>
-      <div class="stat"><div class="stat-label">Udhar (-)</div><div class="stat-val minus" style="text-align:left;">Rs. ${udharTotal.toLocaleString()}</div></div>
-      <div class="stat"><div class="stat-label">Net Balance</div><div class="stat-val ${netKhata >= 0 ? 'plus' : 'minus'}" style="text-align:left;">Rs. ${netKhata.toLocaleString()}</div></div>
+      <div class="stat"><div class="stat-l">Jama</div><div class="stat-v plus">Rs. ${jama.toLocaleString()}</div></div>
+      <div class="stat"><div class="stat-l">Udhar</div><div class="stat-v minus">Rs. ${udhar.toLocaleString()}</div></div>
+      <div class="stat"><div class="stat-l">Net</div><div class="stat-v ${netK >= 0 ? 'plus' : 'minus'}">Rs. ${netK.toLocaleString()}</div></div>
     `;
-    document.getElementById('khataList').innerHTML = activeKhata.map(x => `
-      <div class="card">
-        <div>
-          <strong>${x.party}</strong>${x.note ? ` <span class="meta">— ${x.note}</span>` : ''}
-          <div class="meta">${x.type === 'in' ? 'Jama / Wusool' : 'Udhar / Na-Wusool'} • ${x.synced ? 'Synced' : 'Pending'} • ${x.deviceId}</div>
-          <div class="dt-tag">${formatDateTimeLabel(x.entryDate || x.updatedAt)}</div>
-        </div>
-        <div class="actions">
-          <div class="${x.type === 'in' ? 'plus' : 'minus'}">${x.type === 'in' ? '+' : '-'} Rs. ${Number(x.amount).toLocaleString()}</div>
-          <button class="btn-del" onclick="moveToRecycle('khata', '${x.id}')">Delete</button>
-        </div>
-      </div>
-    `).join('') || '<div class="empty">Koi khata entry nahi hai.</div>';
-
-    // Stock Render
-    const totalQty = activeStock.reduce((s, x) => s + (parseFloat(x.qty) || 0), 0);
-    const stockVal = activeStock.reduce((s, x) => s + ((parseFloat(x.qty) || 0) * (parseFloat(x.rate) || 0)), 0);
-    document.getElementById('stockStats').innerHTML = `
-      <div class="stat"><div class="stat-label">Total Stock Qty</div><div class="stat-val">${totalQty}</div></div>
-      <div class="stat"><div class="stat-label">Stock Value</div><div class="stat-val">Rs. ${stockVal.toLocaleString()}</div></div>
-    `;
-    document.getElementById('stockList').innerHTML = activeStock.map(x => `
-      <div class="card">
-        <div>
-          <strong>${x.item}</strong>
-          <div class="meta">Rate: Rs. ${x.rate} • ${x.synced ? 'Synced' : 'Pending'} • ${x.deviceId}</div>
-          <div class="dt-tag">${formatDateTimeLabel(x.entryDate || x.updatedAt)}</div>
-        </div>
-        <div class="actions">
-          <div class="${x.qty >= 0 ? 'plus' : 'minus'}">${x.qty > 0 ? '+' : ''}${x.qty}</div>
-          <button class="btn-del" onclick="moveToRecycle('stock', '${x.id}')">Delete</button>
-        </div>
-      </div>
-    `).join('') || '<div class="empty">Koi stock entry nahi hai.</div>';
-
-    // Cash Render
-    const cashIn = activeCash.filter(x => x.type === 'in').reduce((s, x) => s + x.amount, 0);
-    const cashOut = activeCash.filter(x => x.type === 'out').reduce((s, x) => s + x.amount, 0);
-    const cashHand = cashIn - cashOut;
-    document.getElementById('cashStats').innerHTML = `
-      <div class="stat"><div class="stat-label">Cash In (+)</div><div class="stat-val plus" style="text-align:left;">Rs. ${cashIn.toLocaleString()}</div></div>
-      <div class="stat"><div class="stat-label">Cash Out (-)</div><div class="stat-val minus" style="text-align:left;">Rs. ${cashOut.toLocaleString()}</div></div>
-      <div class="stat"><div class="stat-label">Cash in Hand</div><div class="stat-val ${cashHand >= 0 ? 'plus' : 'minus'}" style="text-align:left;">Rs. ${cashHand.toLocaleString()}</div></div>
-    `;
-    document.getElementById('cashList').innerHTML = activeCash.map(x => `
-      <div class="card">
-        <div>
-          <strong>${x.desc}</strong>
-          <div class="meta">${x.type === 'in' ? 'Cash In' : 'Cash Out'} • ${x.synced ? 'Synced' : 'Pending'} • ${x.deviceId}</div>
-          <div class="dt-tag">${formatDateTimeLabel(x.entryDate || x.updatedAt)}</div>
-        </div>
-        <div class="actions">
-          <div class="${x.type === 'in' ? 'plus' : 'minus'}">${x.type === 'in' ? '+' : '-'} Rs. ${Number(x.amount).toLocaleString()}</div>
-          <button class="btn-del" onclick="moveToRecycle('cash', '${x.id}')">Delete</button>
-        </div>
-      </div>
-    `).join('') || '<div class="empty">Koi cash entry nahi hai.</div>';
-
-    // Recycle Bin Render
-    const deletedRows = [];
-    [
-      ['pos', 'POS'],
-      ['khata', 'Khata'],
-      ['stock', 'Stock'],
-      ['cash', 'Cash']
-    ].forEach(([key, label]) => {
-      (state[key] || []).filter(x => x.deleted).forEach(x => {
-        const title = x.party || x.item || x.desc || x.id;
-        const amtText = key === 'stock'
-          ? `${x.qty > 0 ? '+' : ''}${x.qty} Qty`
-          : `Rs. ${Number(x.amount || x.total || 0).toLocaleString()}`;
-        deletedRows.push({ bucket: key, label, title, amtText, item: x });
-      });
-    });
-
-    document.getElementById('recycleList').innerHTML = deletedRows.map(r => `
-      <div class="card">
-        <div>
-          <strong>${r.title}</strong> <span class="meta">[${r.label}]</span>
-          <div class="meta">${r.amtText} • ${r.item.synced ? 'Synced' : 'Pending'}</div>
-          <div class="dt-tag">${formatDateTimeLabel(r.item.entryDate || r.item.updatedAt)}</div>
-        </div>
-        <div class="actions">
-          <button class="btn-restore" onclick="restoreFromRecycle('${r.bucket}', '${r.item.id}')">Restore</button>
-          <button class="btn-del" onclick="deleteForever('${r.bucket}', '${r.item.id}')">Permanent</button>
-        </div>
-      </div>
-    `).join('') || '<div class="empty">Recycle Bin khali hai.</div>';
-  }
-
-  resetDateInputs();
-  calcPosTotal();
-  window.addEventListener('online', updateNetStatus);
-  window.addEventListener('offline', updateNetStatus);
-  updateNetStatus();
-  render();
-</script>
-</body>
-</html>
+    document.getElementById('khataList').innerHTML = aKhata.map(x =>
