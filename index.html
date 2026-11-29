@@ -5,51 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Khata & Stock Sync</title>
   <style>
+    :root {
+      --bg: #eef2f6;
+      --card-bg: #ffffff;
+      --soft-bg: #f8fafc;
+      --list-bg: #fafafa;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --input-border: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --dt-color: #1e40af;
+    }
+    body.dark {
+      --bg: #0b1120;
+      --card-bg: #111827;
+      --soft-bg: #1e293b;
+      --list-bg: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-border: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --dt-color: #60a5fa;
+    }
     * { box-sizing: border-box; font-family: Calibri, 'Segoe UI', sans-serif; }
-    body { margin: 0; background: #eef2f6; padding: 10px; display: flex; justify-content: center; color: #0f172a; font-size: 13px; }
-    .app { width: 100%; max-width: 720px; background: #fff; border-radius: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.08); overflow: hidden; }
-    .top { background: #1e3a8a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    body { margin: 0; background: var(--bg); padding: 10px; display: flex; justify-content: center; color: var(--text); font-size: 13px; }
+    .app { width: 100%; max-width: 720px; background: var(--card-bg); border-radius: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.12); overflow: hidden; }
+    .top { background: var(--primary); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .title { font-size: 16px; font-weight: bold; }
-    .sub { font-size: 11px; color: #cbd5e1; }
+    .sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
     .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: bold; }
     .online { background: #dcfce7; color: #166534; }
     .offline { background: #fee2e2; color: #991b1b; }
-    .sync-bar { background: #f8fafc; padding: 6px 14px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
-    .tabs { display: flex; overflow-x: auto; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
-    .tab { flex: 1 0 auto; padding: 8px 8px; text-align: center; cursor: pointer; font-weight: bold; background: transparent; border: none; border-bottom: 2px solid transparent; color: #475569; font-size: 12px; white-space: nowrap; }
-    .tab.active { border-bottom-color: #1e3a8a; color: #1e3a8a; background: #fff; }
+    .sync-bar { background: var(--soft-bg); padding: 6px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
+    .tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--soft-bg); }
+    .tab { flex: 1 0 auto; padding: 8px 8px; text-align: center; cursor: pointer; font-weight: bold; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .tab.active { border-bottom-color: var(--primary); color: var(--text); background: var(--card-bg); }
     .section { padding: 10px 14px; display: none; }
     .section.active { display: block; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px; }
-    .stat-l { font-size: 10px; color: #64748b; font-weight: bold; }
+    .stat { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; }
+    .stat-l { font-size: 10px; color: var(--muted); font-weight: bold; }
     .stat-v { font-size: 13px; font-weight: bold; margin-top: 1px; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
     .span2 { grid-column: 1 / -1; }
-    .lbl { font-size: 11px; font-weight: bold; color: #475569; margin-bottom: 2px; display: block; }
-    input, select, button { padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; width: 100%; background: #fff; }
-    .btn { background: #1e3a8a; color: #fff; border: none; font-weight: bold; cursor: pointer; padding: 7px 10px; }
+    .lbl { font-size: 11px; font-weight: bold; color: var(--muted); margin-bottom: 2px; display: block; }
+    input, select, button { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--input-border); font-size: 12px; width: 100%; background: var(--card-bg); color: var(--text); }
+    .btn { background: var(--primary); color: #fff; border: none; font-weight: bold; cursor: pointer; padding: 7px 10px; }
+    .btn:hover { background: var(--primary-dark); }
     .btn-sm { width: auto; padding: 4px 8px; font-size: 11px; background: #0f766e; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
     .btn-del { width: auto; padding: 3px 7px; font-size: 11px; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 5px; cursor: pointer; font-weight: bold; }
     .btn-res { width: auto; padding: 3px 7px; font-size: 11px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; border-radius: 5px; cursor: pointer; font-weight: bold; }
     .btn-rec { width: auto; padding: 3px 7px; font-size: 11px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 5px; cursor: pointer; font-weight: bold; }
-    .btn-dt { width: auto; padding: 3px 7px; font-size: 11px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer; font-weight: bold; }
-    .list-box { max-height: 225px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; background: #fafafa; }
-    .card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 9px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; }
+    .btn-dt { width: auto; padding: 3px 7px; font-size: 11px; background: var(--soft-bg); color: var(--text); border: 1px solid var(--input-border); border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .list-box { max-height: 225px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: var(--list-bg); }
+    .card { border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card-bg); }
     .card:last-child { margin-bottom: 0; }
-    .meta { font-size: 11px; color: #64748b; }
-    .dt { font-size: 10px; color: #1e40af; font-weight: bold; }
-    .plus { color: #15803d; font-weight: bold; white-space: nowrap; font-size: 12px; }
-    .minus { color: #b91c1c; font-weight: bold; white-space: nowrap; font-size: 12px; }
+    .meta { font-size: 11px; color: var(--muted); }
+    .dt { font-size: 10px; color: var(--dt-color); font-weight: bold; }
+    .plus { color: #16a34a; font-weight: bold; white-space: nowrap; font-size: 12px; }
+    .minus { color: #dc2626; font-weight: bold; white-space: nowrap; font-size: 12px; }
     .act { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .empty { font-size: 12px; color: #64748b; text-align: center; padding: 10px; }
-    .tot { background: #f1f5f9; border-radius: 6px; padding: 6px 9px; font-weight: bold; font-size: 12px; display: flex; justify-content: space-between; }
+    .empty { font-size: 12px; color: var(--muted); text-align: center; padding: 10px; }
+    .tot { background: var(--soft-bg); border-radius: 6px; padding: 6px 9px; font-weight: bold; font-size: 12px; display: flex; justify-content: space-between; }
 
     /* Modal & Receipt Sheet */
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; justify-content: center; align-items: center; padding: 12px; z-index: 999; }
     .modal-bg.show { display: flex; }
-    .modal-box { width: 100%; max-width: 440px; background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; }
-    .receipt { border: 1px dashed #334155; border-radius: 8px; padding: 12px; background: #fff; }
+    .modal-box { width: 100%; max-width: 440px; background: var(--card-bg); color: var(--text); border-radius: 10px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+    .receipt { border: 1px dashed var(--input-border); border-radius: 8px; padding: 12px; background: #fff; color: #0f172a; }
     .r-head { text-align: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 8px; }
     .r-title { font-size: 16px; font-weight: bold; color: #1e3a8a; }
     .r-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; border-bottom: 1px dotted #e2e8f0; }
@@ -70,7 +97,7 @@
 <div class="app">
   <div class="top">
     <div>
-      <div class="title">Khata &amp; Stock Sync</div>
+      <div class="title" id="headerBizTitle">My Business</div>
       <div class="sub" id="deviceInfo"></div>
     </div>
     <span id="netBadge" class="badge offline">Offline</span>
@@ -88,14 +115,15 @@
     <button class="tab" onclick="openTab('cash', this)">Cash</button>
     <button class="tab" onclick="openTab('receipts', this)">Receipts</button>
     <button class="tab" onclick="openTab('recycle', this)">Bin</button>
+    <button class="tab" onclick="openTab('settings', this)">Settings</button>
   </div>
 
   <!-- POS -->
   <div id="pos" class="section active">
     <div class="stats" id="posStats"></div>
     <div class="grid">
-      <div><span class="lbl">Stock Item</span><select id="posStockSelect" onchange="onSelectPosItem()"><option value="">Manual</option></select></div>
-      <div><span class="lbl">Item</span><input id="posItem" placeholder="Item name" /></div>
+      <div><span class="lbl">Stock Item</span><select id="posStockSelect" onchange="onSelectPosItem()"><option value="">Manual / New</option></select></div>
+      <div><span class="lbl">Item (Auto Stock)</span><input id="posItem" placeholder="Item name" /></div>
       <div><span class="lbl">Qty</span><input id="posQty" type="number" step="any" value="1" oninput="calcPosTotal()" /></div>
       <div><span class="lbl">Rate</span><input id="posRate" type="number" step="any" placeholder="0" oninput="calcPosTotal()" /></div>
       <div><span class="lbl">Party</span><input id="posParty" placeholder="Customer / Party" /></div>
@@ -156,6 +184,41 @@
   <div id="recycle" class="section">
     <div class="list-box" id="recycleList" style="max-height:360px;"></div>
   </div>
+
+  <!-- SETTINGS -->
+  <div id="settings" class="section">
+    <div class="grid">
+      <div>
+        <span class="lbl">Business Name</span>
+        <input id="setBizName" placeholder="Business name" />
+      </div>
+      <div>
+        <span class="lbl">Theme</span>
+        <select id="setTheme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div>
+        <span class="lbl">Receipt Contact / Address</span>
+        <input id="setBizSub" placeholder="Phone / City (Optional)" />
+      </div>
+      <div>
+        <span class="lbl">Default POS Mode</span>
+        <select id="setDefaultMode">
+          <option value="cash">Cash</option>
+          <option value="khata">Khata</option>
+        </select>
+      </div>
+      <button class="btn span2" onclick="saveSettings()">Save Settings</button>
+    </div>
+    <div class="card">
+      <div>
+        <strong>Settings Sync</strong>
+        <div class="meta">Yahan save ki gayi settings local aur cloud par mehfooz rehti hain.</div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- DATE EDIT MODAL -->
@@ -211,123 +274,4 @@
 
   function toInputValue(isoStr) {
     const d = isoStr ? new Date(isoStr) : new Date();
-    if (isNaN(d.getTime())) return '';
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    return d.toISOString().slice(0, 16);
-  }
-
-  function resetDateInputs() {
-    const val = toInputValue(new Date().toISOString());
-    ['posDt', 'khataDt', 'stockDt', 'cashDt'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = val;
-    });
-  }
-
-  function shortDt(isoStr) {
-    const d = isoStr ? new Date(isoStr) : new Date();
-    if (isNaN(d.getTime())) return '';
-    const dm = d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit' });
-    const hm = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-    return `${dm} • ${hm}`;
-  }
-
-  function loadInitialState() {
-    const v2 = JSON.parse(localStorage.getItem(DB_KEY));
-    if (v2) {
-      return {
-        pos: v2.pos || [],
-        khata: v2.khata || [],
-        stock: v2.stock || [],
-        cash: v2.cash || [],
-        receipts: v2.receipts || [],
-        lastSync: v2.lastSync || null
-      };
-    }
-    const v1 = JSON.parse(localStorage.getItem('khataStockData_v1'));
-    return {
-      pos: [],
-      khata: (v1 && v1.khata) || [],
-      stock: (v1 && v1.stock) || [],
-      cash: [],
-      receipts: [],
-      lastSync: (v1 && v1.lastSync) || null
-    };
-  }
-
-  let state = loadInitialState();
-  let isSyncing = false;
-  let editingDateTarget = null;
-  let activeReceiptObj = null;
-
-  function saveState() {
-    localStorage.setItem(DB_KEY, JSON.stringify(state));
-    render();
-  }
-
-  window.openTab = function(tabName, el) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    el.classList.add('active');
-    document.getElementById(tabName).classList.add('active');
-    if (tabName === 'pos') populatePosStockSelect();
-  };
-
-  window.calcPosTotal = function() {
-    const q = parseFloat(document.getElementById('posQty').value) || 0;
-    const r = parseFloat(document.getElementById('posRate').value) || 0;
-    document.getElementById('posTotal').innerText = 'Rs. ' + (q * r).toLocaleString();
-  };
-
-  window.onSelectPosItem = function() {
-    const sel = document.getElementById('posStockSelect').value;
-    if (!sel) return;
-    const found = state.stock.find(x => !x.deleted && x.item === sel);
-    if (found) {
-      document.getElementById('posItem').value = found.item;
-      if (found.rate) document.getElementById('posRate').value = found.rate;
-      calcPosTotal();
-    }
-  };
-
-  function populatePosStockSelect() {
-    const select = document.getElementById('posStockSelect');
-    const items = [...new Set(state.stock.filter(x => !x.deleted).map(x => x.item))];
-    select.innerHTML = '<option value="">Manual</option>' +
-      items.map(name => `<option value="${name}">${name}</option>`).join('');
-  }
-
-  function nextBillNo(prefix) {
-    const count = (state.receipts || []).length + 1;
-    return `${prefix}-${String(count).padStart(4, '0')}`;
-  }
-
-  function getPartyBalance(partyName, excludeId = null) {
-    if (!partyName) return 0;
-    const target = partyName.trim().toLowerCase();
-    return state.khata
-      .filter(x => !x.deleted && x.id !== excludeId && (x.party || '').trim().toLowerCase() === target)
-      .reduce((bal, x) => bal + (x.type === 'in' ? Number(x.amount || 0) : -Number(x.amount || 0)), 0);
-  }
-
-  window.addPosSale = function() {
-    const item = document.getElementById('posItem').value.trim();
-    const qty = parseFloat(document.getElementById('posQty').value);
-    const rate = parseFloat(document.getElementById('posRate').value);
-    const party = document.getElementById('posParty').value.trim() || 'Customer';
-    const mode = document.getElementById('posMode').value;
-    const dtInput = document.getElementById('posDt').value;
-    const entryDate = dtInput ? new Date(dtInput).toISOString() : new Date().toISOString();
-
-    if (!item || isNaN(qty) || qty <= 0 || isNaN(rate) || rate < 0) return alert('Item, Qty, Rate sahi likhein');
-
-    const total = qty * rate;
-    const nowIso = new Date().toISOString();
-    const billNo = nextBillNo('INV');
-    const sabqaBal = getPartyBalance(party);
-    const maujoodaBal = mode === 'khata' ? sabqaBal - total : sabqaBal;
-
-    state.pos.unshift({ id: 'P-' + Date.now(), billNo, item, qty, rate, total, party, mode, sabqaBal, maujoodaBal, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
-    state.stock.unshift({ id: 'S-' + Date.now() + '-P', item, qty: -qty, rate, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
-
-    if (
+    if (isNaN(d.getTime
