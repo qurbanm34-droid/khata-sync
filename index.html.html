@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khata & Stock Sync</title>
+  <style>
+    * { box-sizing: border-box; font-family: Calibri, 'Segoe UI', sans-serif; }
+    body { margin: 0; background: #eef2f6; padding: 16px; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 560px; background: #fff; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); overflow: hidden; }
+    .top { background: #1e3a8a; color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 12px; padding: 5px 10px; border-radius: 999px; font-weight: bold; }
+    .online { background: #dcfce7; color: #166534; }
+    .offline { background: #fee2e2; color: #991b1b; }
+    .sync-bar { background: #f8fafc; padding: 10px 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px; }
+    .tabs { display: flex; border-bottom: 1px solid #e2e8f0; }
+    .tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: bold; background: #fff; border: none; }
+    .tab.active { border-bottom: 3px solid #1e3a8a; color: #1e3a8a; }
+    .section { padding: 16px; display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; gap: 10px; margin-bottom: 14px; }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
+    .btn { background: #1e3a8a; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; background: #0f766e; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .sub { font-size: 12px; color: #64748b; }
+    .plus { color: #15803d; font-weight: bold; }
+    .minus { color: #b91c1c; font-weight: bold; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div>
+      <div style="font-size:18px;font-weight:bold;">Khata & Stock Sync</div>
+      <div class="sub" style="color:#cbd5e1;" id="deviceInfo"></div>
+    </div>
+    <span id="netBadge" class="badge offline">Offline</span>
+  </div>
+
+  <div class="sync-bar">
+    <span id="syncStatus">Pending Sync: 0</span>
+    <button class="btn-sm" onclick="runSync()">Sync Now</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('khata', this)">Khata</button>
+    <button class="tab" onclick="openTab('stock', this)">Stock</button>
+  </div>
+
+  <div id="khata" class="section active">
+    <div class="grid">
+      <input id="partyName" placeholder="Party / Customer Name" />
+      <select id="khataType">
+        <option value="in">Jama / Wusool (+)</option>
+        <option value="out">Udhar / Na-Wusool (-)</option>
+      </select>
+      <input id="khataAmt" type="number" placeholder="Raqam (Rs.)" />
+      <button class="btn" onclick="addKhata()">Save Khata Entry</button>
+    </div>
+    <div id="khataList"></div>
+  </div>
+
+  <div id="stock" class="section">
+    <div class="grid">
+      <input id="itemName" placeholder="Item Name" />
+      <input id="itemQty" type="number" placeholder="Quantity (+/-)" />
+      <input id="itemRate" type="number" placeholder="Rate (Rs.)" />
+      <button class="btn" onclick="addStock()">Save Stock Entry</button>
+    </div>
+    <div id="stockList"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getFirestore, collection, doc, setDoc, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD39GBp94IcBDpFQZQDhDT078zq7Z_-0Hs",
+    authDomain: "khata-sync-ed815.firebaseapp.com",
+    projectId: "khata-sync-ed815",
+    storageBucket: "khata-sync-ed815.firebasestorage.app",
+    messagingSenderId: "312133005733",
+    appId: "1:312133005733:web:994eb89c098dc10ae5b84c",
+    measurementId: "G-8KPFBKCXXM"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const DB_KEY = 'khataStockData_v1';
+  const DEV_KEY = 'khataDeviceId_v1';
+
+  let deviceId = localStorage.getItem(DEV_KEY);
+  if (!deviceId) {
+    deviceId = 'DEV-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+    localStorage.setItem(DEV_KEY, deviceId);
+  }
+  document.getElementById('deviceInfo').innerText = 'Device: ' + deviceId;
+
+  let state = JSON.parse(localStorage.getItem(DB_KEY)) || {
+    khata: [],
+    stock: [],
+    lastSync: null
+  };
+
+  let isSyncing = false;
+
+  function saveState() {
+    localStorage.setItem(DB_KEY, JSON.stringify(state));
+    render();
+  }
+
+  window.openTab = function(tabName, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById(tabName).classList.add('active');
+  };
+
+  window.addKhata = function() {
+    const party = document.getElementById('partyName').value.trim();
+    const type = document.getElementById('khataType').value;
+    const amount = parseFloat(document.getElementById('khataAmt').value);
+    if (!party || isNaN(amount) || amount <= 0) return alert('Naam aur raqam sahi likhein');
+
+    state.khata.unshift({
+      id: 'K-' + Date.now(),
+      party,
+      type,
+      amount,
+      deviceId,
+      updatedAt: new Date().toISOString(),
+      synced: false
+    });
+    document.getElementById('partyName').value = '';
+    document.getElementById('khataAmt').value = '';
+    saveState();
+    autoSyncIfOnline();
+  };
+
+  window.addStock = function() {
+    const item = document.getElementById('itemName').value.trim();
+    const qty = parseFloat(document.getElementById('itemQty').value);
+    const rate = parseFloat(document.getElementById('itemRate').value) || 0;
+    if (!item || isNaN(qty) || qty === 0) return alert('Item aur quantity sahi likhein');
+
+    state.stock.unshift({
+      id: 'S-' + Date.now(),
+      item,
+      qty,
+      rate,
+      deviceId,
+      updatedAt: new Date().toISOString(),
+      synced: false
+    });
+    document.getElementById('itemName').value = '';
+    document.getElementById('itemQty').value = '';
+    document.getElementById('itemRate').value = '';
+    saveState();
+    autoSyncIfOnline();
+  };
+
+  function countPending() {
+    const k = state.khata.filter(x => !x.synced).length;
+    const s = state.stock.filter(x => !x.synced).length;
+    return k + s;
+  }
+
+  function mergeRecords(localList, cloudList) {
+    const map = new Map();
+    for (const item of cloudList) {
+      map.set(item.id, { ...item, synced: true });
+    }
+    for (const item of localList) {
+      const existing = map.get(item.id);
+      if (!existing) {
+        map.set(item.id, item);
+      } else {
+        const localTime = new Date(item.updatedAt || 0).getTime();
+        const cloudTime = new Date(existing.updatedAt || 0).getTime();
+        if (!item.synced && localTime >= cloudTime) {
+          map.set(item.id, item);
+        } else if (cloudTime > localTime) {
+          map.set(item.id, { ...existing, synced: true });
+        }
+      }
+    }
+    return Array.from(map.values()).sort((a, b) =>
+      new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime()
+    );
+  }
+
+  window.runSync = async function() {
+    if (!navigator.onLine) {
+      alert('Abhi offline hain. Net aate hi sync hoga.');
+      return;
+    }
+    if (isSyncing) return;
+    isSyncing = true;
+    document.getElementById('syncStatus').innerText = 'Syncing...';
+
+    try {
+      for (const item of state.khata.filter(x => !x.synced)) {
+        await setDoc(doc(db, 'khata_entries', item.id), { ...item, synced: true });
+        item.synced = true;
+      }
+      for (const item of state.stock.filter(x => !x.synced)) {
+        await setDoc(doc(db, 'stock_entries', item.id), { ...item, synced: true });
+        item.synced = true;
+      }
+
+      const khataSnap = await getDocs(collection(db, 'khata_entries'));
+      const stockSnap = await getDocs(collection(db, 'stock_entries'));
+
+      const cloudKhata = khataSnap.docs.map(d => d.data());
+      const cloudStock = stockSnap.docs.map(d => d.data());
+
+      state.khata = mergeRecords(state.khata, cloudKhata);
+      state.stock = mergeRecords(state.stock, cloudStock);
+      state.lastSync = new Date().toLocaleTimeString();
+      saveState();
+    } catch (err) {
+      console.error('Sync error:', err);
+      render();
+      alert('Sync mein masla aya: ' + err.message);
+    } finally {
+      isSyncing = false;
+    }
+  };
+
+  function autoSyncIfOnline() {
+    if (navigator.onLine) window.runSync();
+  }
+
+  function updateNetStatus() {
+    const badge = document.getElementById('netBadge');
+    if (navigator.onLine) {
+      badge.innerText = 'Online';
+      badge.className = 'badge online';
+      autoSyncIfOnline();
+    } else {
+      badge.innerText = 'Offline';
+      badge.className = 'badge offline';
+    }
+  }
+
+  function render() {
+    const pending = countPending();
+    document.getElementById('syncStatus').innerText =
+      `Pending Sync: ${pending}` + (state.lastSync ? ` | Last: ${state.lastSync}` : '');
+
+    document.getElementById('khataList').innerHTML = state.khata.map(x => `
+      <div class="card">
+        <div>
+          <strong>${x.party}</strong>
+          <div class="sub">${x.synced ? 'Synced' : 'Pending'} • ${x.deviceId}</div>
+        </div>
+        <div class="${x.type === 'in' ? 'plus' : 'minus'}">
+          ${x.type === 'in' ? '+' : '-'} Rs. ${x.amount}
+        </div>
+      </div>
+    `).join('') || '<div class="sub">Koi khata entry nahi hai.</div>';
+
+    document.getElementById('stockList').innerHTML = state.stock.map(x => `
+      <div class="card">
+        <div>
+          <strong>${x.item}</strong>
+          <div class="sub">Rate: Rs. ${x.rate} • ${x.synced ? 'Synced' : 'Pending'}</div>
+        </div>
+        <div class="${x.qty > 0 ? 'plus' : 'minus'}">
+          ${x.qty > 0 ? '+' : ''}${x.qty}
+        </div>
+      </div>
+    `).join('') || '<div class="sub">Koi stock entry nahi hai.</div>';
+  }
+
+  window.addEventListener('online', updateNetStatus);
+  window.addEventListener('offline', updateNetStatus);
+  updateNetStatus();
+  render();
+</script>
+</body>
+</html>
