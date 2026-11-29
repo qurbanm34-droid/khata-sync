@@ -32,36 +32,39 @@
       --dt-color: #60a5fa;
     }
     * { box-sizing: border-box; font-family: Calibri, 'Segoe UI', sans-serif; }
-    body { margin: 0; background: var(--bg); padding: 8px; display: flex; justify-content: center; color: var(--text); font-size: 12px; }
-    .app { width: 100%; max-width: 680px; background: var(--card-bg); border-radius: 10px; box-shadow: 0 4px 12px rgba(15,23,42,0.1); overflow: hidden; }
-    .top { background: var(--primary); color: #fff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .title { font-size: 15px; font-weight: bold; line-height: 1.15; }
+    body { margin: 0; background: var(--bg); padding: 6px; display: flex; justify-content: center; color: var(--text); font-size: 12px; }
+    .app { width: 100%; max-width: 680px; background: var(--card-bg); border-radius: 9px; box-shadow: 0 4px 12px rgba(15,23,42,0.1); overflow: hidden; }
+    .top { background: var(--primary); color: #fff; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .title { font-size: 14px; font-weight: bold; line-height: 1.1; }
     .sub { font-size: 10px; color: #cbd5e1; }
-    .badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: bold; }
+    .badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: bold; }
     .online { background: #dcfce7; color: #166534; }
     .offline { background: #fee2e2; color: #991b1b; }
-    .sync-bar { background: var(--soft-bg); padding: 4px 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 11px; gap: 6px; }
-    .tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--soft-bg); }
-    .tab { flex: 1 0 auto; padding: 6px 6px; text-align: center; cursor: pointer; font-weight: bold; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .sync-bar { background: var(--soft-bg); padding: 4px 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 11px; gap: 6px; }
+
+    /* Compact Tabs */
+    .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--soft-bg); }
+    .tab { flex: 1 1 0; min-width: 0; padding: 4px 4px; text-align: center; cursor: pointer; font-weight: bold; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-size: 10px; line-height: 1.2; white-space: nowrap; border-radius: 0; }
     .tab.active { border-bottom-color: var(--primary); color: var(--text); background: var(--card-bg); }
-    .section { padding: 8px 12px; display: none; }
+
+    .section { padding: 7px 10px; display: none; }
     .section.active { display: block; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
-    .stat { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 7px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 5px; }
+    .stat { background: var(--soft-bg); border: 1px solid var(--border); border-radius: 5px; padding: 4px 6px; }
     .stat-l { font-size: 9px; color: var(--muted); font-weight: bold; }
-    .stat-v { font-size: 12px; font-weight: bold; margin-top: 1px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 6px; }
+    .stat-v { font-size: 12px; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-bottom: 5px; }
     .span2 { grid-column: 1 / -1; }
     .lbl { font-size: 10px; font-weight: bold; color: var(--muted); margin-bottom: 1px; display: block; line-height: 1.1; }
-    input, select, button { padding: 5px 7px; border-radius: 5px; border: 1px solid var(--input-border); font-size: 12px; width: 100%; background: var(--card-bg); color: var(--text); }
-    .btn { background: var(--primary); color: #fff; border: none; font-weight: bold; cursor: pointer; padding: 6px 8px; font-size: 12px; }
+    input, select, button { padding: 4px 6px; border-radius: 5px; border: 1px solid var(--input-border); font-size: 11px; width: 100%; background: var(--card-bg); color: var(--text); }
+    .btn { background: var(--primary); color: #fff; border: none; font-weight: bold; cursor: pointer; padding: 5px 8px; font-size: 11px; }
     .btn:hover { background: var(--primary-dark); }
-    .btn-sm { width: auto; padding: 3px 7px; font-size: 10px; background: #0f766e; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .btn-del { width: auto; padding: 2px 6px; font-size: 10px; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .btn-res { width: auto; padding: 2px 6px; font-size: 10px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .btn-rec { width: auto; padding: 2px 6px; font-size: 10px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .btn-dt { width: auto; padding: 2px 6px; font-size: 10px; background: var(--soft-bg); color: var(--text); border: 1px solid var(--input-border); border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .list-box { max-height: 175px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; padding: 4px; background: var(--list-bg); }
+    .btn-sm { width: auto; padding: 2px 7px; font-size: 10px; background: #0f766e; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .btn-del { width: auto; padding: 2px 5px; font-size: 10px; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .btn-res { width: auto; padding: 2px 5px; font-size: 10px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .btn-rec { width: auto; padding: 2px 5px; font-size: 10px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .btn-dt { width: auto; padding: 2px 5px; font-size: 10px; background: var(--soft-bg); color: var(--text); border: 1px solid var(--input-border); border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .list-box { max-height: 170px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; padding: 4px; background: var(--list-bg); }
     .card { border: 1px solid var(--border); border-radius: 5px; padding: 4px 7px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--card-bg); }
     .card:last-child { margin-bottom: 0; }
     .meta { font-size: 10px; color: var(--muted); }
@@ -70,7 +73,7 @@
     .minus { color: #dc2626; font-weight: bold; white-space: nowrap; font-size: 11px; }
     .act { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .empty { font-size: 11px; color: var(--muted); text-align: center; padding: 8px; }
-    .tot { background: var(--soft-bg); border-radius: 5px; padding: 5px 8px; font-weight: bold; font-size: 12px; display: flex; justify-content: space-between; }
+    .tot { background: var(--soft-bg); border-radius: 5px; padding: 4px 7px; font-weight: bold; font-size: 11px; display: flex; justify-content: space-between; }
 
     /* Modal & Receipt Sheet */
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; justify-content: center; align-items: center; padding: 10px; z-index: 999; }
@@ -105,20 +108,20 @@
 
   <div class="sync-bar">
     <span id="syncStatus">Pending: 0</span>
-    <button class="btn-sm" onclick="runSync()">Sync</button>
+    <button class="btn-sm" type="button" onclick="runSync()">Sync</button>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" onclick="openTab('pos', this)">POS</button>
-    <button class="tab" onclick="openTab('khata', this)">Khata</button>
-    <button class="tab" onclick="openTab('stock', this)">Stock</button>
-    <button class="tab" onclick="openTab('cash', this)">Cash</button>
-    <button class="tab" onclick="openTab('receipts', this)">Receipts</button>
-    <button class="tab" onclick="openTab('recycle', this)">Bin</button>
-    <button class="tab" onclick="openTab('settings', this)">Settings</button>
+  <div class="tabs" id="tabBar">
+    <button class="tab active" type="button" data-tab="pos">POS</button>
+    <button class="tab" type="button" data-tab="khata">Khata</button>
+    <button class="tab" type="button" data-tab="stock">Stock</button>
+    <button class="tab" type="button" data-tab="cash">Cash</button>
+    <button class="tab" type="button" data-tab="receipts">Receipts</button>
+    <button class="tab" type="button" data-tab="recycle">Bin</button>
+    <button class="tab" type="button" data-tab="settings">Settings</button>
   </div>
 
-  <!-- POS -->
+  <!-- POS TAB -->
   <div id="pos" class="section active">
     <div class="stats" id="posStats"></div>
     <div class="grid">
@@ -130,26 +133,26 @@
       <div><span class="lbl">Mode</span><select id="posMode"><option value="cash">Cash</option><option value="khata">Khata</option></select></div>
       <div class="span2"><span class="lbl">Date</span><input id="posDt" type="datetime-local" /></div>
       <div class="tot span2"><span>Total</span><span id="posTotal">Rs. 0</span></div>
-      <button class="btn span2" onclick="addPosSale()">Save Bill</button>
+      <button class="btn span2" type="button" onclick="addPosSale()">Save Bill</button>
     </div>
     <div class="list-box" id="posList"></div>
   </div>
 
-  <!-- KHATA -->
+  <!-- KHATA TAB -->
   <div id="khata" class="section">
     <div class="stats" id="khataStats"></div>
     <div class="grid">
-      <div><span class="lbl">Party</span><input id="partyName" placeholder="Party" /></div>
+      <div><span class="lbl">Customer / Party</span><input id="partyName" placeholder="Customer name" /></div>
       <div><span class="lbl">Type</span><select id="khataType"><option value="in">Jama (+)</option><option value="out">Udhar (-)</option></select></div>
       <div><span class="lbl">Amount</span><input id="khataAmt" type="number" step="any" placeholder="0" /></div>
       <div><span class="lbl">Date</span><input id="khataDt" type="datetime-local" /></div>
-      <div class="span2"><span class="lbl">Note</span><input id="khataNote" placeholder="Note" /></div>
-      <button class="btn span2" onclick="addKhata()">Save Khata</button>
+      <div class="span2"><span class="lbl">Note</span><input id="khataNote" placeholder="Details / Note" /></div>
+      <button class="btn span2" type="button" onclick="addKhata()">Save Khata</button>
     </div>
     <div class="list-box" id="khataList"></div>
   </div>
 
-  <!-- STOCK -->
+  <!-- STOCK TAB -->
   <div id="stock" class="section">
     <div class="stats" id="stockStats"></div>
     <div class="grid">
@@ -157,12 +160,12 @@
       <div><span class="lbl">Qty</span><input id="itemQty" type="number" step="any" placeholder="+10 / -5" /></div>
       <div><span class="lbl">Rate</span><input id="itemRate" type="number" step="any" placeholder="0" /></div>
       <div><span class="lbl">Date</span><input id="stockDt" type="datetime-local" /></div>
-      <button class="btn span2" onclick="addStock()">Save Stock</button>
+      <button class="btn span2" type="button" onclick="addStock()">Save Stock</button>
     </div>
     <div class="list-box" id="stockList"></div>
   </div>
 
-  <!-- CASH -->
+  <!-- CASH TAB -->
   <div id="cash" class="section">
     <div class="stats" id="cashStats"></div>
     <div class="grid">
@@ -170,29 +173,37 @@
       <div><span class="lbl">Amount</span><input id="cashAmt" type="number" step="any" placeholder="0" /></div>
       <div><span class="lbl">Reason</span><input id="cashDesc" placeholder="Reason" /></div>
       <div><span class="lbl">Date</span><input id="cashDt" type="datetime-local" /></div>
-      <button class="btn span2" onclick="addCash()">Save Cash</button>
+      <button class="btn span2" type="button" onclick="addCash()">Save Cash</button>
     </div>
     <div class="list-box" id="cashList"></div>
   </div>
 
-  <!-- SAVED RECEIPTS -->
+  <!-- RECEIPTS TAB -->
   <div id="receipts" class="section">
-    <div class="list-box" id="receiptsList" style="max-height:310px;"></div>
+    <div class="grid">
+      <div><span class="lbl">Party</span><input id="recParty" placeholder="Party name" /></div>
+      <div><span class="lbl">Amount</span><input id="recAmt" type="number" step="any" placeholder="0" /></div>
+      <div><span class="lbl">Sabqa</span><input id="recSabqa" type="number" step="any" placeholder="0" /></div>
+      <div><span class="lbl">Maujooda</span><input id="recMaujooda" type="number" step="any" placeholder="0" /></div>
+      <div class="span2"><span class="lbl">Details</span><input id="recDetails" placeholder="Bill / Khata details" /></div>
+      <button class="btn span2" type="button" onclick="createManualReceipt()">Create &amp; Save Receipt</button>
+    </div>
+    <div class="list-box" id="receiptsList"></div>
   </div>
 
-  <!-- RECYCLE BIN -->
+  <!-- RECYCLE BIN TAB -->
   <div id="recycle" class="section">
-    <div class="list-box" id="recycleList" style="max-height:310px;"></div>
+    <div class="list-box" id="recycleList" style="max-height:285px;"></div>
   </div>
 
-  <!-- SETTINGS -->
+  <!-- SETTINGS TAB -->
   <div id="settings" class="section">
     <div class="grid">
       <div><span class="lbl">Business</span><input id="setBizName" placeholder="Business" /></div>
       <div><span class="lbl">Theme</span><select id="setTheme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
       <div><span class="lbl">Contact</span><input id="setBizSub" placeholder="Phone / City" /></div>
       <div><span class="lbl">Mode</span><select id="setDefaultMode"><option value="cash">Cash</option><option value="khata">Khata</option></select></div>
-      <button class="btn span2" onclick="saveSettings()">Save Settings</button>
+      <button class="btn span2" type="button" onclick="saveSettings()">Save Settings</button>
     </div>
     <div class="card">
       <div>
@@ -210,8 +221,8 @@
     <span class="lbl">Date &amp; Time</span>
     <input id="editDtInput" type="datetime-local" />
     <div class="modal-btns">
-      <button class="btn" onclick="saveEditedDate()">Update</button>
-      <button class="btn-del" style="width:auto; padding:6px 10px;" onclick="closeDtModal()">Cancel</button>
+      <button class="btn" type="button" onclick="saveEditedDate()">Update</button>
+      <button class="btn-del" type="button" style="width:auto; padding:6px 10px;" onclick="closeDtModal()">Cancel</button>
     </div>
   </div>
 </div>
@@ -221,11 +232,32 @@
   <div class="modal-box">
     <div id="receiptView" class="receipt"></div>
     <div class="modal-btns">
-      <button class="btn" onclick="saveAndPrintReceipt()">Save &amp; PDF</button>
-      <button class="btn-del" style="width:auto; padding:6px 10px;" onclick="closeRecModal()">Close</button>
+      <button class="btn" type="button" onclick="saveAndPrintReceipt()">Save &amp; PDF</button>
+      <button class="btn-del" type="button" style="width:auto; padding:6px 10px;" onclick="closeRecModal()">Close</button>
     </div>
   </div>
 </div>
+
+<script>
+  function switchTab(tabName) {
+    document.querySelectorAll('#tabBar .tab').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+    });
+    document.querySelectorAll('.section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === tabName);
+    });
+    if (typeof window.onTabSwitched === 'function') {
+      window.onTabSwitched(tabName);
+    }
+  }
+
+  document.getElementById('tabBar').addEventListener('click', function(e) {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    const tabName = btn.getAttribute('data-tab');
+    if (tabName) switchTab(tabName);
+  });
+</script>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -357,11 +389,7 @@
     render();
   }
 
-  window.openTab = function(tabName, el) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    el.classList.add('active');
-    document.getElementById(tabName).classList.add('active');
+  window.onTabSwitched = function(tabName) {
     if (tabName === 'pos') populatePosStockSelect();
     if (tabName === 'settings') applySettingsToUI();
   };
@@ -385,73 +413,4 @@
   };
 
   function populatePosStockSelect() {
-    const select = document.getElementById('posStockSelect');
-    const biz = getActiveBusiness().toLowerCase();
-    const items = [...new Set(
-      state.stock
-        .filter(x => !x.deleted && (x.businessName || getActiveBusiness()).toLowerCase() === biz)
-        .map(x => x.item)
-    )];
-    select.innerHTML = '<option value="">Manual</option>' +
-      items.map(name => `<option value="${name}">${name}</option>`).join('');
-  }
-
-  function nextBillNo(prefix) {
-    const count = (state.receipts || []).length + 1;
-    return `${prefix}-${String(count).padStart(4, '0')}`;
-  }
-
-  function getPartyBalance(partyName, excludeId = null) {
-    if (!partyName) return 0;
-    const target = partyName.trim().toLowerCase();
-    return state.khata
-      .filter(x => !x.deleted && x.id !== excludeId && (x.party || '').trim().toLowerCase() === target)
-      .reduce((bal, x) => bal + (x.type === 'in' ? Number(x.amount || 0) : -Number(x.amount || 0)), 0);
-  }
-
-  window.addPosSale = function() {
-    const biz = getActiveBusiness();
-    const item = document.getElementById('posItem').value.trim();
-    const qty = parseFloat(document.getElementById('posQty').value);
-    const rate = parseFloat(document.getElementById('posRate').value);
-    const party = document.getElementById('posParty').value.trim() || 'Customer';
-    const mode = document.getElementById('posMode').value;
-    const dtInput = document.getElementById('posDt').value;
-    const entryDate = dtInput ? new Date(dtInput).toISOString() : new Date().toISOString();
-
-    if (!item || isNaN(qty) || qty <= 0 || isNaN(rate) || rate < 0) return alert('Item, Qty, Rate sahi likhein');
-
-    const total = qty * rate;
-    const nowIso = new Date().toISOString();
-    const billNo = nextBillNo('INV');
-    const sabqaBal = getPartyBalance(party);
-    const maujoodaBal = mode === 'khata' ? sabqaBal - total : sabqaBal;
-
-    state.pos.unshift({ id: 'P-' + Date.now(), businessName: biz, billNo, item, qty, rate, total, party, mode, sabqaBal, maujoodaBal, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
-    state.stock.unshift({ id: 'S-' + Date.now() + '-P', businessName: biz, item, qty: -qty, rate, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
-
-    if (mode === 'cash' && total > 0) {
-      state.cash.unshift({ id: 'C-' + Date.now() + '-P', businessName: biz, type: 'in', amount: total, desc: `[${biz}] POS ${billNo}: ${item} (${qty})`, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
-    } else if (mode === 'khata' && total > 0) {
-      state.khata.unshift({ id: 'K-' + Date.now() + '-P', businessName: biz, billNo, party, type: 'out', amount: total, note: `[${biz}] POS ${billNo}: ${item} (${qty})`, sabqaBal, maujoodaBal, entryDate, deviceId, updatedAt: nowIso, deleted: false, synced: false });
-    }
-
-    document.getElementById('posItem').value = '';
-    document.getElementById('posQty').value = '1';
-    document.getElementById('posRate').value = '';
-    document.getElementById('posParty').value = '';
-    document.getElementById('posStockSelect').value = '';
-    calcPosTotal();
-    resetDateInputs();
-    saveState();
-    autoSyncIfOnline();
-  };
-
-  window.addKhata = function() {
-    const biz = getActiveBusiness();
-    const party = document.getElementById('partyName').value.trim();
-    const type = document.getElementById('khataType').value;
-    const amount = parseFloat(document.getElementById('khataAmt').value);
-    const note = document.getElementById('khataNote').value.trim();
-    const dtInput = document.getElementById('khataDt').value;
-    const entryDate = dtInput ? new Date(dtInput).
+    const select = document.getElement
